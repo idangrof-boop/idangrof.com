@@ -1,0 +1,193 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Background Section */
+.hero {
+    padding: 60px 5%;
+    text-align: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 1rem;
+    color: #007bff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.description {
+    max-width: 500px;
+    margin: 0 auto 40px;
+    color: #666;
+}
+
+/* THE SQUARE GRID SYSTEM */
+.social-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Space between squares */
+    flex-wrap: wrap; /* Makes them stack on small screens */
+}
+
+.link-square {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: white;
+    text-decoration: none;
+    color: #333;
+    border-radius: 15px; /* Slightly rounded squares */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+/* Icons inside the squares */
+.link-square i {
+    font-size: 2rem;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.link-square span {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Hover Effects */
+.link-square:hover {
+    transform: translateY(-5px); /* Lift up effect */
+    background: #007bff;
+    color: white;
+}.achievement-card {
+    background: white;
+    border-radius: 15px; /* Round the corners */
+    
+    /* This is important! */
+    overflow: hidden; 
+    /* Why? Because the square image inside has sharp corners. 
+       If we don't hide the overflow, the sharp image corners will poke out 
+       of our nice rounded card corners. */
+       
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* A subtle shadow for depth */
+}
+
+.link-square:hover i {
+    color: white;
+}/* LinkedIn Blue */
+.social-grid a:nth-child(1):hover {
+    background-color: #0077b5;
+    border-color: #0077b5;
+}
+
+/* Gmail Red */
+.social-grid a:nth-child(2):hover {
+    background-color: #db4437;
+    border-color: #db4437;
+}
+
+/* Calendar/Meeting Green or Blue */
+.social-grid a:nth-child(3):hover {
+    background-color: #00a884;
+    border-color: #00a884;
+}
+/* --- EXPERIENCE SECTION --- */
+
+/* 1. The Container */
+.achievements-section {
+    padding: 60px 5%;       /* Adds breathing room around the section */
+    text-align: center;     /* Centers the main title */
+    background-color: #fff; /* White background */
+}
+
+.achievements-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;    /* Space between title and the grid */
+    color: #333;
+}
+
+/* 2. The Grid System */
+/* This is the most important part. It tells the browser to create columns. */
+.achievements-grid {
+    display: grid;
+    /* "Auto-fit" means: fit as many columns as you can.
+       "Minmax(300px, 1fr)" means: Make columns at least 300px wide. 
+       If screen is smaller, stack them. */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* The space between the cards */
+}
+
+/* 3. The Individual Card Box */
+.achievement-card {
+    background: white;
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Soft shadow */
+    overflow: hidden;              /* Clips the image to fit the rounded corners */
+    transition: transform 0.3s;    /* Smooth movement when hovering */
+    text-align: left;              /* Aligns text inside the card to the left */
+    border: 1px solid #eee;        /* Thin grey outline */
+}
+
+/* Hover Effect: Lifts the card up */
+.achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-image {
+    height: 180px;
+    background-size: cover;      /* This stretches the image to fill the box without squishing */
+    background-position: center; /* This keeps your face or the logo in the middle of the box */
+    background-repeat: no-repeat;
+    background-color: #ddd;      /* This is a "fallback" grey color if the image fails to load */
+}
+
+/* 5. The Text Area */
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+    color: #007bff; /* Blue title */
+}
+
+.role-date {
+    font-size: 0.85rem;
+    color: #777;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
